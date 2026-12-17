@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>دایناسور سه‌بعدی - نسخه تلویزیون</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; overflow: hidden; background: #000;
+      font-family: sans-serif; color: #fff;
+    }
+    #ui {
+      position: fixed; top: 20px; left: 20px; z-index: 10;
+      font-size: 28px; font-weight: bold;
+      text-shadow: 0 2px 6px #000;
+      background: rgba(0, 0, 0, .4);
+      padding: 8px 16px; border-radius: 10px;
+    }
+    #ui small { display: block; font-size: 18px; font-weight: normal; opacity: .85; margin-top: 4px; }
+
+    #overlay {
+      position: fixed; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 20px;
+      background: rgba(0, 0, 0, .7);
+      z-index: 20;
+    }
+    #overlay.hidden { display: none; }
+    #overlay h1 { font-size: 48px; margin: 0; text-shadow: 0 2px 8px #000; }
+    #overlay p { font-size: 24px; margin: 0; opacity: .9; }
+    button {
+      padding: 16px 36px; font-size: 22px; font-weight: bold;
+      border: 0; border-radius: 10px; cursor: pointer;
+      background: #4a9a5a; color: #fff;
+      outline: 3px solid transparent;
+    }
+    button:focus { outline-color: #fff; }
+    button:active { transform: scale(.96); }
+  </style>
+</head>
+<body>
+
+  <div id="ui">
+    امتیاز: <span id="score">0</span>
+    <small>سطح: <span id="level">مبتدی</span></small>
+  </div>
+
+  <div id="overlay" class="hidden">
+    <h1>بازی تمام شد</h1>
+    <p>امتیاز نهایی: <span id="finalScore">0</span></p>
+    <button id="restart">شروع دوباره</button>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
